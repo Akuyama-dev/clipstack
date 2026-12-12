@@ -1,24 +1,54 @@
 # ClipStack
 
-GNOME Shell-udvidelse til de fem seneste tekstudklip. Testet på Ubuntu 26.04 med GNOME Shell 50 og Wayland. Historikken ligger kun i hukommelsen.
+ClipStack is a GNOME Shell extension that keeps your five most recent text clips in memory. **Tap Ctrl+V** to paste as usual, or **hold Ctrl+V** for 300 ms to choose an earlier clip from a menu near your pointer.
 
-## Installation på en ny PC
+## How to use ClipStack
 
-Kontrollér versionen med `gnome-shell --version`. Denne version understøtter GNOME Shell 50. Installationen kræver Bash, Python 3 og python3-gi.
+| Action | Shortcut or gesture |
+| --- | --- |
+| Copy text | Ctrl+C |
+| Paste the current clipboard contents | Tap Ctrl+V |
+| Open clipboard history | Hold Ctrl+V for 300 ms |
+| Browse clips | Scroll the mouse wheel or press ↑ or ↓ |
+| Paste a clip | Click it, press 1–5, or press Enter on the highlighted clip |
+| Close the menu without pasting | Esc |
 
-Hent projektet fra GitHub med **Code → Download ZIP** og pak det ud, eller klon med Git. Åbn en terminal i mappen med install.sh og kør
+Choosing a clip makes it the current clipboard value without changing the order of your history. For example, if you paste clip 5, it stays in slot 5. Tap Ctrl+V again to paste the same text. Copying that text again moves it to slot 1.
+
+ClipStack stores history in memory only. Logging out clears the history. To clear it during a session, open the menu and select **Clear history**. Some menu labels and installer messages are still in Danish.
+
+## Installation
+
+ClipStack supports **GNOME Shell 50** and has been tested on Ubuntu 26.04 with Wayland. The installer uses Bash and `gsettings`, both included with Ubuntu Desktop 26.04. It runs under your user account without `sudo`.
+
+Check your GNOME Shell version first.
 
 ```bash
+gnome-shell --version
+```
+
+Clone the repository and run the installer.
+
+```bash
+git clone https://github.com/Akuyama-dev/clipstack.git
+cd clipstack
 bash install.sh
 ```
 
-Log ud og ind igen. Kontrollér med `gnome-extensions info clipstack@local`. Hvis brugerudvidelser er slået fra, skal de aktiveres i Udvidelser. Gentag installationen efter en opdatering.
+Alternatively, select **Code → Download ZIP** on GitHub, extract the archive, and run `bash install.sh` from the folder containing `install.sh`.
 
-## Brug
+**Log out and back in** to load ClipStack. If user extensions are turned off, enable them in the GNOME Extensions app. To check whether ClipStack is active, run the following command.
 
-- Kopiér med Ctrl+C. Tryk kort på Ctrl+V for at indsætte.
-- Hold Ctrl+V i 300 ms for at åbne menuen.
-- Klik, tryk 1–5 eller brug pile og Enter. Esc lukker menuen.
-- Et valgt udklip bliver aktivt for næste hurtige indsætning. Historikkens rækkefølge ændres først ved ny kopiering.
+```bash
+gnome-extensions info clipstack@local
+```
 
-Slå udvidelsen fra med `gnome-extensions disable clipstack@local`.
+## Updating or disabling ClipStack
+
+To update, download the latest version or run `git pull --ff-only` in your cloned repository. Run `bash install.sh` again, then log out and back in.
+
+To disable ClipStack, run the following command.
+
+```bash
+gnome-extensions disable clipstack@local
+```

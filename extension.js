@@ -137,7 +137,7 @@ export default class ClipStack extends Extension {
         });
         select(0);
         const clear = new St.Button({style_class: 'clipstack-clear',
-            label: entries.length ? 'Ryd historik' : 'Luk'});
+            label: entries.length ? 'Clear history' : 'Luk'});
         clear.connect('clicked', () => {
             this.request = null;
             this.items = [];
