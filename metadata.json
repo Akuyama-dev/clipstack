@@ -1,0 +1,7 @@
+{
+  "uuid": "clipstack@local",
+  "name": "ClipStack",
+  "description": "Hold Ctrl+V for at vælge mellem dine fem seneste tekstudklip.",
+  "shell-version": ["50"],
+  "version": 1
+}

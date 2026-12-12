@@ -1,0 +1,6 @@
+.clipstack { background-color: #22242b; color: #fafafa; padding: 10px; spacing: 4px; border: 1px solid #494b55; border-radius: 16px; box-shadow: 0 6px 22px rgba(0,0,0,0.35); }
+.clipstack-title { font-weight: bold; padding: 6px 10px; color: #b6c8ff; }
+.clipstack-row { padding: 10px; border-radius: 9px; }
+.clipstack-row:selected { background-color: #395795; }
+.clipstack-clear { color: #c8cbd6; padding: 6px; border-radius: 8px; }
+.clipstack-clear:hover { background-color: #424550; }
