@@ -1,6 +1,6 @@
 # ClipStack
 
-GNOME Shell-udvidelse til de fem seneste tekstudklip. Testet på Ubuntu 26.04 med GNOME Shell 50 og Wayland. Historikken ligger kun i hukommelsen og kan indeholde følsom tekst.
+GNOME Shell-udvidelse til de fem seneste tekstudklip. Testet på Ubuntu 26.04 med GNOME Shell 50 og Wayland. Historikken ligger kun i hukommelsen.
 
 ## Installation på en ny PC
 
